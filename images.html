@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100svh;
+            width: 100vw;
+            padding: 4rem;
+            background-size: contain;
+        }
+
+        .container {
+            height: 95%;
+            width: 95%;
+            display: flex;
+            gap: 1rem;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .image {
+            width: 25%;
+            border: none;
+            border-radius: 15%;
+            overflow: hidden;
+            cursor: pointer;
+            transition: width 1s ease;
+        }
+
+        .image.active {
+            width: 60%;
+        }
+
+        .image.notactive {
+            width: 10%;
+        }
+
+        .image.block-active {
+            height: 200px !important;
+            width: 200px !important;
+            transition: all 1s ease;
+        }
+
+        .image.block-active:hover {
+            transform: scale(1.25);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="image"><img src="./images/image1.jpg" alt="image1"></div>
+        <div class="image"><img src="./images/image2.jpg" alt="image2"></div>
+        <div class="image"><img src="./images/image3.jpeg" alt="image3"></div>
+        <div class="image"><img src="./images/image4.jpeg" alt="image4"></div>
+        <div class="image"><img src="./images/image5.jpg" alt="image5"></div>
+    </div>
+    <script>
+        const images = document.querySelectorAll(".image");
+        const container = document.querySelector("#container");
+
+        function toggleContainerDisplay() {
+            const currentDisplay = container.style.display;
+            container.style.display = currentDisplay === "flex" ? "none" : "flex";
+        }
+
+        function setImagesToBlockActive() {
+            images.forEach(image => {
+                image.classList.remove("active", "notactive");
+                image.classList.add("block-active");
+            });
+            container.style.display = "block";
+        }
+
+        function handleImageClick(image) {
+            images.forEach(img => {
+                img.classList.remove("active", "block-active");
+                img.classList.add("notactive");
+
+                if (container.style.display !== "flex") {
+                    img.addEventListener("mouseover", () => {
+                        setBodyBackgroundImage(img);
+                    });
+                    img.classList.remove("active", "notactive");
+                    img.classList.add("block-active");
+                }
+            });
+            if (container.style.display == "flex") {
+                image.classList.remove("block-active", "notactive");
+                image.classList.add("active");
+            }
+            setBodyBackgroundImage(image);
+        }
+
+        function setBodyBackgroundImage(image) {
+            const imgElement = image.querySelector("img");
+            if (imgElement) {
+                const imgSrc = imgElement.getAttribute("src");
+                document.body.style.backgroundImage = `url(${imgSrc})`;
+            }
+        }
+
+        window.addEventListener("keydown", (event) => {
+            if (event.key === "h") {
+                toggleContainerDisplay();
+            } else if (event.key === "b") {
+                setImagesToBlockActive();
+            }
+        });
+
+        images.forEach(image => {
+            image.addEventListener("click", () => handleImageClick(image));
+        });
+
+
+    </script>
+</body>
+
+</html>
