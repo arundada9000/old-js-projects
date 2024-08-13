@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            border: 1px solid black;
+            border-radius: 20px 20px 20px 20px;
+            padding: 0.5rem 0.1rem 0.25rem 1rem;
+        }
+
+        .searchbox {
+            width: 10px;
+            border: none;
+            outline: none;
+            transition: width 2s ease;
+            font-size: 1.2rem;
+            color: gray;
+        }
+
+        .wide-searchbox {
+            width: 170px;
+        }
+
+        .bx {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input type="text" name="Search" id="searchbox" class="searchbox" placeholder="  Enter your search">
+        <label for="searchbox">
+            <i class='bx bx-search-alt-2' onclick="toggleOpen()"></i>
+        </label>
+    </div>
+    <script>
+        const searchbox = document.getElementById('searchbox');
+        function toggleOpen() {
+            searchbox.classList.toggle("wide-searchbox");
+        }
+    </script>
+</body>
+
+</html>
