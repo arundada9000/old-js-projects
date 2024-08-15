@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: rgb(20, 20, 20);
+            --yellow: rgb(253, 216, 53);
+            --blue: rgb(98, 0, 234);
+
+            --c1: rgb(3, 7, 18);
+            --c2: rgb(163, 230, 53);
+
+            --left-color: var(--c1);
+            --right-color: var(--c2);
+        }
+
+        body {
+            background-color: var(--dark);
+            margin: 0px;
+        }
+
+        .side {
+            display: grid;
+            height: 100vh;
+            overflow: hidden;
+            place-items: center;
+            position: absolute;
+            width: 100%;
+        }
+
+        .side .title {
+            font-family: "Montserrat", sans-serif;
+            font-size: 7vw;
+            font-weight: 800;
+            margin: 0px 10vw;
+            width: 80vw;
+        }
+
+        .side .fancy {
+            font-family: "Permanent Marker", cursive;
+            font-size: 1.8em;
+            line-height: 0.6em;
+        }
+
+        #left-side {
+            background-color: var(--left-color);
+            width: 40%;
+            z-index: 2;
+        }
+
+        #left-side .title {
+            color: white;
+        }
+
+        #left-side .fancy {
+            color: var(--right-color);
+        }
+
+        #right-side {
+            background-color: var(--right-color);
+        }
+
+        #right-side .title {
+            color: var(--dark);
+        }
+
+        #right-side .fancy {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="left-side" class="side">
+        <h2 class="title">
+            <span class="title1"></span>
+            <span class="fancy" id="leftfancy">Pooja</span>
+        </h2>
+    </div>
+    <div id="right-side" class="side">
+        <h2 class="title">
+            <span class="title1"></span>
+            <span class="fancy" id="rightfancy">words</span>
+        </h2>
+    </div>
+
+    <script>
+        const left = document.getElementById("left-side");
+        const title = document.querySelectorAll(".title1");
+        const fancy = document.querySelector("#rightfancy");
+
+        const handleMove = e => {
+            left.style.width = `${e.clientX / window.innerWidth * 100}%`;
+        }
+
+        const sentence = ["In your arms, I find solace", "My heart beats for you,", "My every thought is filled with", "With you, I feel complete,", "You are my world,", "My world revolves around"]
+        const words = ["always", "endlessly", "dream", "truly", "eternally", "you"];
+
+        function changeSentence() {
+            const randomIndex = Math.floor(Math.random() * sentence.length);
+            title[0].textContent = sentence[randomIndex];
+            title[1].textContent = sentence[randomIndex];
+            fancy.textContent = words[randomIndex];
+        }
+        changeSentence();
+        setInterval(() => {
+            changeSentence();
+        }, 3000);
+        document.onmousemove = e => handleMove(e);
+
+        document.ontouchmove = e => handleMove(e.touches[0]);
+    </script>
+</body>
+
+</html>
