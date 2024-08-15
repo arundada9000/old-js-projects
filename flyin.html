@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyin' Animation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            gap: 2rem;
+            padding-top: 2rem;
+            background-color: black;
+        }
+
+        .divs {
+            height: 100px;
+            width: 200px;
+            /* border: 1px solid black; */
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+
+        .hidden:nth-child(even) {
+            transform: translateX(-200%);
+            transition: all 1s ease;
+            background-color: red;
+            /* border-radius: 10%; */
+        }
+
+        .hidden:nth-child(odd) {
+            background-color: skyblue;
+            transform: translateX(200%);
+            transition: all 1s ease;
+            /* border-radius: 10%; */
+        }
+
+        .show:nth-child(odd),
+        .show:nth-child(even) {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="divs hidden">1</div>
+    <div class="divs hidden">2</div>
+    <div class="divs hidden">3</div>
+    <div class="divs hidden">4</div>
+    <div class="divs hidden">5</div>
+    <div class="divs hidden">6</div>
+    <div class="divs hidden">7</div>
+    <div class="divs hidden">8</div>
+    <div class="divs hidden">9</div>
+    <div class="divs hidden">10</div>
+    <div class="divs hidden">11</div>
+    <div class="divs hidden">12</div>
+    <div class="divs hidden">13</div>
+    <div class="divs hidden">14</div>
+    <div class="divs hidden">15</div>
+    <div class="divs hidden">16</div>
+    <div class="divs hidden">17</div>
+    <div class="divs hidden">18</div>
+    <div class="divs hidden">19</div>
+    <div class="divs hidden">20</div>
+    <div class="divs hidden">21</div>
+    <div class="divs hidden">22</div>
+    <div class="divs hidden">23</div>
+    <div class="divs hidden">24</div>
+    <div class="divs hidden">25</div>
+    <div class="divs hidden">26</div>
+    <div class="divs hidden">27</div>
+    <div class="divs hidden">28</div>
+    <div class="divs hidden">29</div>
+    <div class="divs hidden">30</div>
+    <div class="divs hidden">31</div>
+    <div class="divs hidden">32</div>
+    <div class="divs hidden">33</div>
+    <div class="divs hidden">34</div>
+    <div class="divs hidden">35</div>
+    <div class="divs hidden">36</div>
+    <div class="divs hidden">37</div>
+    <div class="divs hidden">38</div>
+    <div class="divs hidden">39</div>
+    <div class="divs hidden">40</div>
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const dimensions = getRandomDimensions();
+                    entry.target.style.height = dimensions.height + "px";
+                    entry.target.style.width = dimensions.width + "px";
+                    entry.target.style.fontSize = dimensions.height / 2 + "px";
+                    entry.target.textContent = "NIGGI";
+                    entry.target.classList.add('show');
+                }
+                else {
+                    entry.target.classList.remove('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll(".hidden");
+        hiddenElements.forEach(el => observer.observe(el));
+
+        function getRandomDimensions() {
+            const height = Math.floor(Math.random() * (300 - 100 + 1)) + 100;
+            const width = Math.floor(Math.random() * (600 - 200 + 1)) + 200;
+
+            return { height, width };
+        }
+    </script>
+</body>
+
+</html>
