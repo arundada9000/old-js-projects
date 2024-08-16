@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shapes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container,
+        .topcontainer,
+        .bottomcontainer {
+            display: flex;
+        }
+
+        div {
+            /* border: 1px solid black; */
+            cursor: pointer;
+            transition: all 1s ease;
+        }
+
+        .green {
+            height: 120px;
+            width: 70px;
+            background-color: rgb(54, 228, 54);
+        }
+
+        .yellow {
+            height: 120px;
+            width: 150px;
+            background-color: rgb(249, 249, 75);
+        }
+
+        .gray {
+            height: 120px;
+            width: 150px;
+            background-color: rgb(142, 142, 138);
+        }
+
+        .grayshade {
+            height: 120px;
+            width: 70px;
+            background-color: rgb(182, 174, 174);
+        }
+
+        .container2 {
+            background-color: black;
+            height: 240px;
+            width: 240px;
+        }
+
+        .container2,
+        .blue {
+            display: flex;
+            align-items: end;
+            justify-content: end;
+        }
+
+        .blue {
+            background-color: rgb(56, 56, 236);
+            height: 130px;
+            width: 130px;
+        }
+
+        .bluish {
+            background-color: skyblue;
+            height: 70px;
+            width: 70px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="container1">
+            <div class="topcontainer">
+                <div class="green shape"></div>
+                <div class="yellow shape"></div>
+            </div>
+            <div class="bottomcontainer">
+                <div class="gray shape"></div>
+                <div class="grayshade shape"></div>
+            </div>
+        </div>
+        <div class="container2 shape">
+            <div class="blue shape">
+                <div class="bluish"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const shapes = document.querySelectorAll(".shape");
+        let round = false;
+        let row = true;
+        let shapes_width = [0, 0, 0, 0, 0, 0];
+        setInterval(() => {
+            if (round) {
+                shapes.forEach((shape, index) => {
+                    if (shapes_width[index] != 0) {
+                        if (row)
+                            shape.style.width = shapes_width[index] + "px";
+                        else
+                            shape.style.height = shapes_width[index] + "px";
+                    }
+                    shape.style.borderRadius = "30px";
+                    round = false;
+                });
+            }
+            else {
+                shapes.forEach((shape, index) => {
+                    shape.style.borderRadius = "50%";
+                    round = true;
+                    row = getRandomBoolean();
+                    if (shape.clientHeight != shape.clientWidth) {
+                        if (row) {
+                            shapes_width[index] = shape.clientWidth;
+                            shape.style.width = shape.clientHeight + "px";
+                        } else {
+                            shapes_width[index] = shape.clientHeight;
+                            shape.style.height = shape.clientWidth + "px";
+                        }
+                    }
+                });
+            }
+
+        }, 1000);
+        function getRandomBoolean() {
+            return Math.random() >= 0.5;
+        }
+    </script>
+</body>
+
+</html>
