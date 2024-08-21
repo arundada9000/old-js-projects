@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle Drawing Animation</title>
+    <style>
+        .text {
+            font-size: 0.75rem;
+            fill: black;
+            font-weight: bold;
+        }
+
+        #curve {
+            fill: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <svg width="200" height="200" class="bmc-text">
+            <path id="curve" d="M 0 50 Q 100 200 200 50" fill="transparent" stroke="black" />
+            <text class="text" text-anchor="middle">
+                <textPath class="text__path" xlink:href="#curve" startOffset="50%">igniting technological excellence
+                </textPath>
+            </text>
+        </svg>
+
+
+
+    </div>
+</body>
+
+</html>
