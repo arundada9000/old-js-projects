@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball animation using js</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100svh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            height: 100%;
+            width: 100%;
+            max-width: 500px;
+            max-height: 500px;
+            border: 2px solid black;
+            border-bottom-width: 15px;
+            border-right-color: red;
+            border-left-color: blue;
+            position: relative;
+        }
+
+        .ball {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border: 1px solid black;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="ball"></div>
+    </div>
+    <script>
+        const ball = document.querySelector(".ball");
+        const container = document.querySelector(".container");
+        let t = 10, l = 50;
+        gravity = 0.1;
+        velocity = 0;
+        let increasing = true;
+        let incright = true;
+        setInterval(() => {
+            if (increasing) {
+                t += 1;
+            } else {
+                t -= 1;
+            }
+            if (t > 90) {
+                increasing = false;
+                ball.style.backgroundColor = "black";
+            }
+            else if (t < 10) {
+                increasing = true;
+            }
+            ball.style.top = t + "%";
+
+            if (incright) {
+                l += 1;
+            } else {
+                l -= 1;
+            }
+            if (l >= 90) {
+                incright = false;
+                ball.style.backgroundColor = "red";
+            }
+            else if (l < 10) {
+                incright = true;
+                ball.style.backgroundColor = "blue";
+
+            }
+            ball.style.left = l + "%";
+
+        }, 0);
+
+    </script>
+</body>
+
+</html>
