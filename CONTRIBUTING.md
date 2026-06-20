@@ -13,7 +13,7 @@ Thank you for your interest in contributing to this project! This is a personal 
 
 ## Guidelines
 
-- Keep the code simple and educational — this is for learners
+- Keep the code simple and educational - this is for learners
 - Maintain the existing file structure
 - Don't break existing functionality
 - If adding a new feature/project, create a separate HTML file

@@ -1,6 +1,6 @@
 ﻿# HTML / CSS / JS Learning Projects
 
-A collection of interactive front-end experiments built during my journey learning HTML, CSS, and JavaScript. Each file explores a different concept — animations, DOM manipulation, event handling, SVG, and more.
+A collection of interactive front-end experiments built during my journey learning HTML, CSS, and JavaScript. Each file explores a different concept - animations, DOM manipulation, event handling, SVG, and more.
 
 ## Projects
 
@@ -12,7 +12,7 @@ A collection of interactive front-end experiments built during my journey learni
 | [Split Header](./header.html) | Interactive split-screen header with mouse-follow divider | JS, CSS |
 | [Hover Menu](./hover-menu.html) | Minimal dark-mode navigation menu with hover effects | CSS |
 | [Image Gallery](./images.html) | Interactive gallery with click-to-expand and keyboard shortcuts | JS, CSS |
-| [Koltey — Phantom Troupe](./koltey.html) | Rotating side-menu page about Chrollo Lucifer (HxH) | JS, CSS |
+| [Koltey - Phantom Troupe](./koltey.html) | Rotating side-menu page about Chrollo Lucifer (HxH) | JS, CSS |
 | [Thorfinn Landing](./Landing_page.html) | Vinland Saga inspired split-landing with hover-reveal | JS, CSS, Animation |
 | [Loading Screen](./loading.html) | Blur-to-clear image loading animation with percentage counter | JS, CSS, Animation |
 | [Step Navigation](./next.html) | Multi-step progress bar with Previous/Next controls | JS, CSS |
@@ -28,11 +28,11 @@ Open [index.html](./index.html) for a visual gallery of all projects.
 
 ## Author
 
-**Arun Neupane** — [arundada9000](https://github.com/arundada9000)
+**Arun Neupane** - [arundada9000](https://github.com/arundada9000)
 
 - Portfolio: [arunneupane.netlify.app](https://arunneupane.netlify.app)
 - YouTube: [@arundada9000](https://youtube.com/@arundada9000)
 
 ## License
 
-MIT — free to use, modify, and share. See [LICENSE](./LICENSE).
+MIT - free to use, modify, and share. See [LICENSE](./LICENSE).
